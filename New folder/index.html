@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260717-05-8209e4e"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Make My Heart Skip</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #681d32;
+      --deep-wine: #40101f;
+      --rose: #c66376;
+      --blush: #f8e5e1;
+      --paper: #fffaf5;
+      --ink: #37242b;
+      --gold: #edc77f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .love-app {
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      position: relative;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(198, 99, 118, .13), transparent 22rem),
+        radial-gradient(circle at 86% 42%, rgba(237, 199, 127, .16), transparent 20rem);
+    }
+
+    .display-font { font-family: "Alegreya", serif; }
+
+    .hero-image {
+      animation: slow-zoom 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes slow-zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.075); }
+    }
+
+    .hero-wash {
+      background: linear-gradient(90deg, rgba(34, 5, 15, .9) 0%, rgba(70, 12, 30, .63) 50%, rgba(70, 12, 30, .16) 100%);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid #ffe8d8;
+      outline-offset: 4px;
+    }
+
+    .wine-focus:focus-visible {
+      outline: 3px solid rgba(104, 29, 50, .6);
+      outline-offset: 4px;
+    }
+
+    .petal {
+      position: absolute;
+      color: rgba(198, 99, 118, .18);
+      pointer-events: none;
+      animation: petal-drift 8s ease-in-out infinite;
+    }
+
+    .petal:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+    .petal:nth-child(3) { animation-delay: -5s; animation-duration: 7s; }
+
+    @keyframes petal-drift {
+      0%, 100% { transform: translateY(0) rotate(-12deg); opacity: .35; }
+      50% { transform: translateY(-28px) rotate(12deg); opacity: .85; }
+    }
+
+    .reason-card {
+      min-height: 220px;
+      transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(64, 16, 31, .15);
+    }
+
+    .reason-card.is-open {
+      background: #fff4f0;
+      transform: translateY(-4px);
+    }
+
+    .reason-icon {
+      transition: transform 400ms cubic-bezier(.22, 1, .36, 1), color 400ms ease;
+      color: var(--rose);
+    }
+
+    .reason-card.is-open .reason-icon {
+      color: var(--wine);
+      transform: rotate(10deg) scale(1.2);
+    }
+
+    .reason-message {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-top: 0;
+      transition: max-height 350ms ease, opacity 300ms ease, margin 300ms ease;
+    }
+
+    .reason-card.is-open .reason-message {
+      max-height: 100px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .heartbeat-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .heartbeat-bg {
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,.18), transparent 58%),
+        linear-gradient(135deg, #681d32, #a54058);
+    }
+
+    .pulse-button {
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pulse-button.is-pressing {
+      transform: scale(.96);
+      box-shadow: 0 0 0 12px rgba(255, 235, 224, .18);
+    }
+
+    .heart-meter {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.24);
+    }
+
+    .heart-meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f9d28d, #fff5da);
+      transition: width 100ms linear;
+    }
+
+    .heartbeat-reveal {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 450ms ease, opacity 350ms ease, margin 350ms ease;
+    }
+
+    .heartbeat-reveal.is-visible {
+      max-height: 150px;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    .envelope-wrap { perspective: 1000px; }
+
+    .envelope {
+      min-height: 315px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: #852c48;
+      box-shadow: 0 24px 50px rgba(64, 16, 31, .24);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 58%;
+      background: linear-gradient(135deg, #c66376, #681d32);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 720ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .envelope.open .envelope-flap { transform: rotateX(178deg); }
+
+    .seal {
+      position: absolute;
+      z-index: 5;
+      top: calc(58% - 29px);
+      left: calc(50% - 29px);
+      transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transform: scale(.5);
+    }
+
+    .letter-slip {
+      position: absolute;
+      inset: 26px 20px 18px;
+      z-index: 2;
+      transform: translateY(46px);
+      transition: transform 700ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .envelope.open .letter-slip { transform: translateY(-2px); }
+
+    .envelope-front {
+      position: absolute;
+      z-index: 3;
+      inset: auto 0 0;
+      height: 58%;
+      background: #852c48;
+      clip-path: polygon(0 100%, 0 0, 50% 62%, 100% 0, 100% 100%);
+      pointer-events: none;
+    }
+
+    .quiz-question { display: none; }
+    .quiz-question.is-active { display: block; animation: enter-question 360ms ease both; }
+
+    @keyframes enter-question {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-answer {
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .quiz-answer:hover { transform: translateX(5px); }
+
+    .quiz-answer.is-selected {
+      background: var(--wine) !important;
+      color: var(--paper) !important;
+      border-color: var(--wine) !important;
+    }
+
+    .final-note {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 450ms ease, opacity 350ms ease;
+    }
+
+    .final-note > div { overflow: hidden; }
+
+    .final-note.is-visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .final-note.is-visible > div { padding-top: 1.25rem; }
+  </style>
+  <script src="/_sdk/e3937a0574eb2d69.data_sdk.js" type="text/javascript" integrity="sha512-xbp/ACqEQy1aDxYMtXTrR3y5MUbzxuggRR/9sD48Gl4VhLMMCiAHsxMaFV6DTdeBpR6ymF+t2zhPKYkWM3+Jfw=="></script>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root">
+  <div class="love-app">
+   <div class="petal text-7xl top-24 left-[4%]" aria-hidden="true">
+    ♥
+   </div>
+   <div class="petal text-6xl top-[48rem] right-[7%]" aria-hidden="true">
+    ♥
+   </div>
+   <div class="petal text-5xl bottom-40 left-[13%]" aria-hidden="true">
+    ♥
+   </div>
+   <header class="relative w-full min-h-[690px] flex items-stretch"><img data-template-id="hero-image" loading="lazy" class="canva-image hero-image absolute inset-0 w-full h-full object-cover">
+    <div class="hero-wash absolute inset-0"></div>
+    <nav class="absolute z-20 inset-x-0 top-0 flex items-center justify-between px-6 py-6 md:px-12 md:py-8" aria-label="Love note navigation">
+     <p data-template-id="brand-name" class="canva-text text-[#fff7ef] uppercase tracking-[.22em] text-xs font-bold"></p>
+     <div class="flex items-center gap-2 text-[#fff7ef]"><i data-lucide="heart" width="17" height="17" aria-hidden="true"></i> <span data-template-id="nav-note" class="canva-text text-sm"></span>
+     </div>
+    </nav>
+    <section class="relative z-10 flex items-center w-full max-w-7xl mx-auto px-6 py-32 md:px-12 md:py-40">
+     <div class="max-w-3xl">
+      <p data-template-id="hero-eyebrow" class="canva-text text-[#f8d9d4] uppercase tracking-[.22em] font-bold mb-5"></p>
+      <h1 data-template-id="hero-title" class="canva-text display-font text-[#fffaf5] font-semibold leading-[1.03] max-w-2xl"></h1>
+      <p data-template-id="hero-intro" class="canva-text text-[#fbe8df] max-w-xl mt-7 leading-relaxed"></p><a href="#reasons" data-template-id="hero-button" class="canva-button focus-ring inline-flex items-center gap-3 mt-9 rounded-full px-6 py-3.5 shadow-xl transition-transform hover:-translate-y-1"> <span></span> <i data-lucide="arrow-down" width="18" height="18" aria-hidden="true"></i> </a>
+     </div>
+    </section>
+   </header>
+   <main>
+    <section id="reasons" class="relative z-10 w-full px-5 py-16 md:px-10 md:py-24">
+     <div class="max-w-5xl mx-auto text-center">
+      <p data-template-id="reasons-eyebrow" class="canva-text uppercase tracking-[.2em] text-xs font-bold"></p>
+      <h2 data-template-id="reasons-title" class="canva-text display-font font-semibold leading-tight mt-4"></h2>
+      <p data-template-id="reasons-intro" class="canva-text max-w-2xl mx-auto mt-5 leading-relaxed"></p>
+     </div>
+     <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-5 mt-10"><button type="button" class="reason-card wine-focus bg-[#fffaf5] rounded-2xl p-7 text-left border border-[#ecd6d0]" aria-pressed="false"> <i data-lucide="sparkles" class="reason-icon" width="36" height="36" aria-hidden="true"></i> <h3 data-template-id="reason-one-title" class="canva-text display-font font-semibold mt-5"></h3><p data-template-id="reason-one-prompt" class="canva-text mt-2"></p><p data-template-id="reason-one-message" class="canva-text reason-message leading-relaxed"></p></button> <button type="button" class="reason-card wine-focus bg-[#fffaf5] rounded-2xl p-7 text-left border border-[#ecd6d0]" aria-pressed="false"> <i data-lucide="heart-handshake" class="reason-icon" width="36" height="36" aria-hidden="true"></i> <h3 data-template-id="reason-two-title" class="canva-text display-font font-semibold mt-5"></h3><p data-template-id="reason-two-prompt" class="canva-text mt-2"></p><p data-template-id="reason-two-message" class="canva-text reason-message leading-relaxed"></p></button> <button type="button" class="reason-card wine-focus bg-[#fffaf5] rounded-2xl p-7 text-left border border-[#ecd6d0]" aria-pressed="false"> <i data-lucide="infinity" class="reason-icon" width="36" height="36" aria-hidden="true"></i> <h3 data-template-id="reason-three-title" class="canva-text display-font font-semibold mt-5"></h3><p data-template-id="reason-three-prompt" class="canva-text mt-2"></p><p data-template-id="reason-three-message" class="canva-text reason-message leading-relaxed"></p></button>
+     </div>
+     <p id="reason-status" class="max-w-6xl mx-auto mt-6 text-center text-[#741b31] font-semibold min-h-6" aria-live="polite"></p>
+    </section>
+    <section class="relative z-10 w-full max-w-7xl mx-auto px-5 pb-16 md:px-10 md:pb-24">
+     <div class="grid md:grid-cols-[.92fr_1.08fr] gap-9 md:gap-14 items-center">
+      <div class="relative">
+       <div class="absolute -inset-3 rounded-[2rem] bg-[#d9959f] rotate-[2deg]" aria-hidden="true"></div><img data-template-id="rose-image" loading="lazy" class="canva-image relative w-full h-[370px] md:h-[480px] rounded-[1.7rem] object-cover shadow-xl">
+      </div>
+      <article>
+       <p data-template-id="letter-eyebrow" class="canva-text uppercase tracking-[.2em] text-xs font-bold mb-5"></p>
+       <h2 data-template-id="letter-title" class="canva-text display-font font-semibold leading-tight"></h2>
+       <p data-template-id="letter-paragraph-one" class="canva-text mt-6 leading-relaxed"></p>
+       <p data-template-id="letter-paragraph-two" class="canva-text mt-5 leading-relaxed"></p>
+       <div data-template-id="letter-highlight-box" class="canva-banner mt-8 rounded-2xl p-5 border-l-4 border-[#681d32]">
+        <p data-template-id="letter-highlight" class="canva-text display-font italic leading-relaxed"></p>
+       </div>
+      </article>
+     </div>
+    </section>
+    <section class="relative z-10 w-full px-5 pb-16 md:px-10 md:pb-24">
+     <div data-template-id="heartbeat-section" class="canva-section heartbeat-shell max-w-5xl mx-auto rounded-[2rem] p-7 md:p-14 shadow-[0_20px_60px_rgba(64,16,31,.18)]">
+      <div class="heartbeat-bg absolute inset-0"></div>
+      <div class="relative max-w-2xl mx-auto text-center"><i data-lucide="heart-pulse" class="mx-auto text-[#f9d28d]" width="38" height="38" aria-hidden="true"></i>
+       <p data-template-id="heartbeat-eyebrow" class="canva-text text-[#f9d9d2] uppercase tracking-[.2em] text-xs font-bold mt-5"></p>
+       <h2 data-template-id="heartbeat-title" class="canva-text display-font text-[#fffaf5] font-semibold leading-tight mt-4"></h2>
+       <p data-template-id="heartbeat-intro" class="canva-text text-[#fdeae3] mt-5 leading-relaxed"></p>
+       <div class="heart-meter mt-8" aria-label="Heart meter">
+        <div id="heart-meter-fill" class="heart-meter-fill"></div>
+       </div><button id="heartbeat-button" type="button" data-template-id="heartbeat-button-label" class="canva-button pulse-button focus-ring mt-6 rounded-full px-7 py-3.5 shadow-lg" aria-describedby="heartbeat-status"> <span></span> </button>
+       <p id="heartbeat-status" class="mt-4 text-[#fbe2da] text-sm min-h-5" aria-live="polite"></p>
+       <div id="heartbeat-reveal" class="heartbeat-reveal">
+        <div data-template-id="heartbeat-reveal-card" class="canva-card rounded-2xl p-6 text-center">
+         <p data-template-id="heartbeat-reveal-message" class="canva-text display-font italic leading-relaxed"></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="relative z-10 w-full px-5 pb-16 md:px-10 md:pb-24">
+     <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <article>
+       <p data-template-id="envelope-eyebrow" class="canva-text uppercase tracking-[.2em] text-xs font-bold mb-5"></p>
+       <h2 data-template-id="envelope-title" class="canva-text display-font font-semibold leading-tight"></h2>
+       <p data-template-id="envelope-intro" class="canva-text mt-6 leading-relaxed"></p><button id="envelope-button" type="button" data-template-id="envelope-button-label" class="canva-button wine-focus mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 shadow-md transition-transform hover:-translate-y-1" aria-expanded="false"> <i data-lucide="mail-open" width="18" height="18" aria-hidden="true"></i> <span></span> </button>
+      </article>
+      <div class="envelope-wrap">
+       <div id="envelope" class="envelope">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="seal w-[58px] h-[58px] rounded-full bg-[#f6d1c9] text-[#681d32] flex items-center justify-center shadow-lg" aria-hidden="true"><i data-lucide="heart" width="23" height="23" fill="currentColor"></i>
+        </div>
+        <div class="letter-slip bg-[#fffaf5] rounded-xl p-7 flex flex-col justify-end shadow-inner">
+         <p data-template-id="envelope-note-kicker" class="canva-text uppercase tracking-[.18em] text-xs font-bold"></p>
+         <p data-template-id="envelope-note-message" class="canva-text display-font italic mt-4 leading-relaxed"></p>
+        </div>
+        <div class="envelope-front"></div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="relative z-10 w-full px-5 pb-20 md:px-10 md:pb-28">
+     <div data-template-id="quiz-section" class="canva-section max-w-4xl mx-auto rounded-[2rem] p-7 md:p-12 shadow-[0_18px_60px_rgba(64,16,31,.12)]">
+      <div class="text-center max-w-2xl mx-auto">
+       <p data-template-id="quiz-eyebrow" class="canva-text uppercase tracking-[.2em] text-xs font-bold"></p>
+       <h2 data-template-id="quiz-title" class="canva-text display-font font-semibold leading-tight mt-4"></h2>
+       <p data-template-id="quiz-intro" class="canva-text mt-5 leading-relaxed"></p>
+      </div>
+      <div class="max-w-2xl mx-auto mt-10">
+       <div class="flex items-center justify-between mb-5">
+        <p data-template-id="quiz-progress-label" class="canva-text text-sm font-bold"></p><span id="quiz-progress" class="text-sm font-bold text-[#681d32]" aria-live="polite">1 / 3</span>
+       </div>
+       <section class="quiz-question is-active" data-question="1">
+        <h3 data-template-id="quiz-one-question" class="canva-text display-font font-semibold"></h3>
+        <div class="grid gap-3 mt-6"><button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-one-answer-one" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="correct"><span data-template-id="quiz-one-answer-two" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-one-answer-three" class="canva-text"></span></button>
+        </div>
+       </section>
+       <section class="quiz-question" data-question="2">
+        <h3 data-template-id="quiz-two-question" class="canva-text display-font font-semibold"></h3>
+        <div class="grid gap-3 mt-6"><button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-two-answer-one" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="correct"><span data-template-id="quiz-two-answer-two" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-two-answer-three" class="canva-text"></span></button>
+        </div>
+       </section>
+       <section class="quiz-question" data-question="3">
+        <h3 data-template-id="quiz-three-question" class="canva-text display-font font-semibold"></h3>
+        <div class="grid gap-3 mt-6"><button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-three-answer-one" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="wrong"><span data-template-id="quiz-three-answer-two" class="canva-text"></span></button> <button type="button" class="quiz-answer wine-focus rounded-xl border border-[#ead3d0] bg-white px-5 py-4 text-left" data-answer="correct"><span data-template-id="quiz-three-answer-three" class="canva-text"></span></button>
+        </div>
+       </section>
+       <p id="quiz-status" class="mt-5 min-h-6 text-center text-[#681d32] font-semibold" aria-live="polite"></p>
+       <div id="quiz-final" class="final-note">
+        <div>
+         <div data-template-id="quiz-final-card" class="canva-card rounded-2xl p-7 text-center"><i data-lucide="heart" class="mx-auto text-[#f9d28d]" width="28" height="28" fill="currentColor" aria-hidden="true"></i>
+          <h3 data-template-id="quiz-final-title" class="canva-text display-font font-semibold mt-4"></h3>
+          <p data-template-id="quiz-final-message" class="canva-text mt-4 leading-relaxed"></p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer data-template-id="footer-section" class="canva-footer relative z-10 w-full px-6 py-8 text-center">
+    <p data-template-id="footer-note" class="canva-text text-sm"></p>
+   </footer>
+  </div>
+  <script src="/_sdk/b7bbbe551ba4f8f5.editing_sdk.js" integrity="sha512-h06pMz6KcVo4Wjvoggb4sS5DZpb55bTriAzBmA0YwbkBA3z2ZXl8CBEbCWT+/fAsm0SwDejJ7jJHOZsLZKqPoQ=="></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      lucide.createIcons();
+
+      const reasonCards = document.querySelectorAll(".reason-card");
+      const reasonStatus = document.getElementById("reason-status");
+
+      reasonCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          const isOpen = card.classList.toggle("is-open");
+          card.setAttribute("aria-pressed", String(isOpen));
+          const opened = document.querySelectorAll(".reason-card.is-open").length;
+          reasonStatus.textContent = opened === 3
+            ? "Every reason is open — and every one leads back to you."
+            : opened + " of 3 little truths revealed.";
+        });
+      });
+
+      const heartbeatButton = document.getElementById("heartbeat-button");
+      const meterFill = document.getElementById("heart-meter-fill");
+      const heartbeatStatus = document.getElementById("heartbeat-status");
+      const heartbeatReveal = document.getElementById("heartbeat-reveal");
+      let holdTimer = null;
+      let progress = 0;
+      let unlocked = false;
+
+      function stopHeartbeat() {
+        if (holdTimer) {
+          clearInterval(holdTimer);
+          holdTimer = null;
+        }
+        heartbeatButton.classList.remove("is-pressing");
+      }
+
+      function beginHeartbeat(event) {
+        if (unlocked) return;
+        event.preventDefault();
+        heartbeatButton.classList.add("is-pressing");
+        heartbeatStatus.textContent = "Keep holding...";
+        holdTimer = setInterval(function () {
+          progress = Math.min(progress + 4, 100);
+          meterFill.style.width = progress + "%";
+
+          if (progress >= 100) {
+            unlocked = true;
+            stopHeartbeat();
+            heartbeatReveal.classList.add("is-visible");
+            heartbeatStatus.textContent = "You did it — this heart is completely yours.";
+          }
+        }, 85);
+      }
+
+      heartbeatButton.addEventListener("pointerdown", beginHeartbeat);
+      heartbeatButton.addEventListener("pointerup", stopHeartbeat);
+      heartbeatButton.addEventListener("pointerleave", stopHeartbeat);
+      heartbeatButton.addEventListener("pointercancel", stopHeartbeat);
+      heartbeatButton.addEventListener("keydown", function (event) {
+        if ((event.key === "Enter" || event.key === " ") && !holdTimer) beginHeartbeat(event);
+      });
+      heartbeatButton.addEventListener("keyup", stopHeartbeat);
+
+      const envelope = document.getElementById("envelope");
+      const envelopeButton = document.getElementById("envelope-button");
+
+      envelopeButton.addEventListener("click", function () {
+        const isOpen = envelope.classList.toggle("open");
+        envelopeButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      let currentQuestion = 1;
+      const quizStatus = document.getElementById("quiz-status");
+      const quizProgress = document.getElementById("quiz-progress");
+      const quizFinal = document.getElementById("quiz-final");
+
+      document.querySelectorAll(".quiz-answer").forEach(function (answer) {
+        answer.addEventListener("click", function () {
+          const question = answer.closest(".quiz-question");
+          if (question.dataset.answered === "true") return;
+
+          question.dataset.answered = "true";
+          answer.classList.add("is-selected");
+
+          const correct = answer.dataset.answer === "correct";
+          quizStatus.textContent = correct
+            ? "Exactly. You are always the answer my heart wants."
+            : "A sweet guess — but my heart still knows the answer.";
+
+          setTimeout(function () {
+            question.classList.remove("is-active");
+            currentQuestion += 1;
+
+            if (currentQuestion <= 3) {
+              document.querySelector('.quiz-question[data-question="' + currentQuestion + '"]').classList.add("is-active");
+              quizProgress.textContent = currentQuestion + " / 3";
+              quizStatus.textContent = "";
+            } else {
+              quizProgress.textContent = "Complete";
+              quizStatus.textContent = "You unlocked the most honest thing I know.";
+              quizFinal.classList.add("is-visible");
+            }
+          }, 850);
+        });
+      });
+    });
+  </script>
+ </body>
+</html>
